@@ -1,0 +1,85 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account_",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "ammount_",
+						"type": "uint256"
+					}
+				],
+				"name": "mint",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount_",
+						"type": "uint256"
+					}
+				],
+				"name": "mint",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Treasury/Treasury.sol": "IERC20Mintable"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Treasury/Treasury.sol": {
+			"keccak256": "0xe85a24b15a0cc7c5bac548c4e45ad90ee40a4e3c374d8d610d9edc218594d72a",
+			"license": "AGPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://d42ad443247275ffb55ba00da01698c2cee5d3edd00bd15bd057bf3283c95a88",
+				"dweb:/ipfs/QmdBLMgd6iakpJpeTZsRwg5D1aZhh4KyZutPMoP2DuHA3B"
+			]
+		},
+		"Treasury/console.sol": {
+			"keccak256": "0x03e497d30625a92e9c35eb6bc9d7d71c5807bb967b7ca4f1e75bf337db463686",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://70e7b3b41ef63058ee6b9e456a2e69559bf645d8df0a5898c9991c404665d1f7",
+				"dweb:/ipfs/QmeAiXxY5YAk8LPz9vvg56Kh72xbAwiLLhf6JT1fz77s8V"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,40 @@
+{
+	"compiler": {
+		"version": "0.6.6+commit.6c089d02"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"methods": {}
+		},
+		"userdoc": {
+			"methods": {}
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"PancakeRouter/TransferHelper.sol": "TransferHelper"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"PancakeRouter/TransferHelper.sol": {
+			"keccak256": "0xe8978ec4de946560927c0944d07127a6761c0429fde4bfbc298dd28a2be5ec67",
+			"urls": [
+				"bzz-raw://b7bf6f5c4c5bd39de8f447f0a00a42e8a3e5b77ed025f148e69f0568d84cf32c",
+				"dweb:/ipfs/QmdLYohZ1ppMdpHqrgwpzpQyVapFVGU9Tbs1Pdi5Fsn1wC"
+			]
+		}
+	},
+	"version": 1
+}

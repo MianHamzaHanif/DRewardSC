@@ -1,0 +1,405 @@
+// SPDX-License-Identifier: MIT
+pragma solidity >=0.6.0 <0.8.0;
+
+import "./SafeMathUpgradeable.sol";
+import "./AccessControlUpgradeable.sol";
+import "./ICommunity.sol";
+import "./AddressLib.sol";
+import "./console.sol";
+import "./IERC20.sol";
+
+contract Community is AccessControlUpgradeable {
+    using AddressLib for address;
+    using SafeMathUpgradeable for uint256;
+    bytes32 public constant ADMIN = keccak256("ADMIN");
+    bytes32 public constant OPERATORS = keccak256("OPERATORS");
+    address public constant ORIGIN = address(0x1);
+    address public commRoot;
+
+    uint256 public cycleDays;
+    uint256 public IdStart;
+    uint256 public basePercent = 31;  // 0.31%
+    uint256 public maxPercent = 100;  // 1.00%
+    uint256 public autoLockedDayInSecond = 60;
+    // uint256 public autoLockedDayInSecond = 43200;
+
+    uint256 public referralChainLength = 10;
+    uint256[10] public SelfAmountOnLevels = [100, 300, 600, 800, 1000, 1200, 1400, 1600, 1800, 2000];
+    uint256[10] public referralLevels = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+
+
+    uint256[10] public _rewardT = [200, 300, 500, 700, 800, 1000, 3000, 5000, 7000, 10000];
+
+
+    mapping(uint256 =>address) public getaddress;
+
+    mapping(address => mapping(uint256 => bool)) public titalReward;
+    mapping(address => mapping(uint256 => uint256)) public titalRewardStartTime;
+    mapping(address => mapping(uint256 => uint256)) public titalRewardEndTime;
+    mapping(address => mapping(uint256 => uint256)) public getTitalReward;
+
+    mapping(address => mapping(uint256 => uint256)) public referralCount;
+    mapping(address => mapping(uint256 => bool)) public referralLevelUnLock;
+    mapping(address => mapping(uint256 => uint256)) public referralLevelUnLockTime;
+    mapping(address => mapping(uint256 => mapping(uint256 => address)))public referralNodeAddress;
+
+    // Track which users belong to which title
+    mapping(uint256 => address[]) public titleMembers;
+
+    // Track each user's current title (so we can remove from old)
+    mapping(address => uint256) public userCurrentTitle;
+
+     struct RewardInfo {
+        uint256 totalReward;
+        uint256 perDayReward;
+        uint256 lastUpdated; // optional: timestamp for tracking
+        bool isTitle;
+    }
+
+    mapping(address => mapping(uint256 => RewardInfo)) public userRewards;
+
+    struct Title {
+        uint256 personalStake;
+        uint256 directReferrals;
+        uint256 smallAreaVolume;
+        uint256 rewardRate;   // percentage (e.g. 15 = 15%)
+        uint256 oneTimeReward;
+    }
+
+    Title[] public titles;
+    mapping(address => uint256) public claimedTitleReward; // already claimed reward
+
+    struct UserInfo {
+        address referrerAddress; // The address of the referring user
+        uint256 totalTeamMember;
+        uint256 directReferralsCount;
+        uint256 registrationTime; // When the user was registered
+        uint256 totalSelfDepositedAmount; // Total deposited by this user
+        uint256 totalActiveSelfDepositedAmount; // Total deposited by this user
+        uint256 totalTeamMemberDeposit; // Total withdrawn by this user
+        uint256 selfReward;
+        uint256 titleLevel;
+    }
+    mapping(address => UserInfo) public userDetails;
+
+    modifier onlyRole(bytes32 role) {
+        require(hasRole(role, msg.sender), string(abi.encodePacked("Require role ", role)));
+        _;
+    }
+
+    event TitleRewardClaimed(address indexed _user, uint256 claimable, uint256 time);
+    event CreateAccount(address indexed _member, address indexed _referer);
+    event Joined(address indexed member, address indexed referrer, uint256 level);
+
+    constructor(address _commRoot) {
+        IdStart = 1;
+        getaddress[1] = _commRoot;
+        cycleDays = (maxPercent - basePercent) + 1; // e.g., 70 days
+        commRoot = _commRoot;
+
+        // initialize titles (from your table)
+        // titles.push(Title(1600e18, 10, 20000e18, 15, 200e18));
+        // titles.push(Title(2000e18, 10, 60000e18, 25, 300e18));
+        // titles.push(Title(3000e18, 10, 150000e18, 35, 500e18));
+        // titles.push(Title(5000e18, 15, 350000e18, 45, 700e18));
+        // titles.push(Title(7000e18, 15, 800000e18, 55, 800e18));
+        // titles.push(Title(10000e18, 15, 1600000e18, 65, 1000e18));
+        // titles.push(Title(20000e18, 20, 3500000e18, 75, 3000e18));
+        // titles.push(Title(20000e18, 20, 7500000e18, 85, 5000e18));
+        // titles.push(Title(20000e18, 20, 15000000e18, 95, 7000e18));
+        // titles.push(Title(20000e18, 20, 30000000e18, 105, 10000e18));
+
+        titles.push(Title(1600e18, 2, 20000e18, 15, 200e18));
+        titles.push(Title(2000e18, 3, 60000e18, 25, 300e18));
+        titles.push(Title(3000e18, 4, 150000e18, 35, 500e18));
+        titles.push(Title(5000e18, 5, 350000e18, 45, 700e18));
+        titles.push(Title(7000e18, 6, 800000e18, 55, 800e18));
+        titles.push(Title(10000e18, 7, 1600000e18, 65, 1000e18));
+        titles.push(Title(20000e18, 8, 3500000e18, 75, 3000e18));
+        titles.push(Title(20000e18, 9, 7500000e18, 85, 5000e18));
+        titles.push(Title(20000e18, 10, 15000000e18, 95, 7000e18));
+        titles.push(Title(20000e18, 11, 30000000e18, 105, 10000e18));
+    }
+
+    function initialize(address relationImporter, address _commRoot) external initializer {
+        console.log("initialize", msg.sender);
+
+        _setupRole(DEFAULT_ADMIN_ROLE, msg.sender);
+        _setRoleAdmin(ADMIN, ADMIN);
+        _setRoleAdmin(OPERATORS, ADMIN);
+
+        _setupRole(ADMIN, msg.sender);
+        // _setupRole(OPERATORS, msg.sender);
+        _setupRole(OPERATORS, relationImporter);
+
+        // init comm root
+        // commRoot = _commRoot;
+        emit Joined(_commRoot, ORIGIN, 1);
+    }
+
+
+    function join (address _referer) external {
+        address _member = msg.sender;
+        UserInfo storage currentUser = userDetails[_member];
+        bool isReferralValid = (
+            userDetails[_referer].referrerAddress !=address(0) || _referer == commRoot);
+        require(isReferralValid, "Invalid referral address");
+        require(currentUser.referrerAddress == address(0),"Referrer already assigned");
+        IdStart += 1;
+        getaddress[IdStart] = _member;
+        currentUser.referrerAddress = _referer;
+        currentUser.registrationTime = block.timestamp;
+        updateReferralChain(_member, _referer);
+        emit CreateAccount(_member, _referer);
+    }
+
+    function updateReferralChain(address _currentUser, address _inviter) private {
+        for (uint256 level = 0; level < referralChainLength; level++) {
+            if (_inviter != address(0)) {
+                referralNodeAddress[_inviter][level][referralCount[_inviter][level]] = _currentUser;
+                referralCount[_inviter][level] += 1;
+                userDetails[_inviter].totalTeamMember += 1;
+                if (_inviter == commRoot) break;
+                _inviter = userDetails[_inviter].referrerAddress;
+            } else {
+                break;
+            }
+        } 
+    }
+
+    function updateAmount(address _user, uint256 _amount) external {
+        UserInfo storage currentUser = userDetails[_user];
+        currentUser.totalSelfDepositedAmount += _amount;
+        // currentUser.totalActiveSelfDepositedAmount += _amount;
+    }
+
+    function updateReferralLevelUnLock(address _user, uint256 level) external{
+        referralLevelUnLock[_user][level] = true;
+        referralLevelUnLockTime[_user][level] = block.timestamp;
+    }
+
+    function updateTotalTeamMemberDeposit(address _user, uint256 _amount) external {
+        UserInfo storage currentUser = userDetails[_user];
+        currentUser.totalTeamMemberDeposit += _amount;
+    }
+
+    function updateDirectReferral(address _referer) external {
+        userDetails[_referer].directReferralsCount += 1;
+    }
+
+    
+    function getfunctionlength() public view returns(uint256 titless){
+        titless = titles.length;
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+
+    function updateTotalTeamMemberDepositN(address _user, uint256 _amount) external {
+            UserInfo storage u = userDetails[_user];
+            u.totalActiveSelfDepositedAmount -= _amount;
+            _updateTitle(_user);
+            updateReferralDepositN(u.referrerAddress, _amount);  
+            // emit UpdateN(_user,_amount);
+    }
+
+    function updateReferralDepositN(address _inviter, uint256 _amount) private {
+        for (uint256 level = 0; level < referralChainLength; level++) {
+            if (_inviter != address(0)) {
+                _updateTitle(_inviter);
+                userDetails[_inviter].totalTeamMemberDeposit -= _amount;
+                if (_inviter == commRoot) break;
+                _inviter = userDetails[_inviter].referrerAddress;
+            } else {
+                break;
+            }
+        } 
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////
+
+    function updateTotalTeamMemberDepositP(address _user, uint256 _amount) external {
+            UserInfo storage u = userDetails[_user];
+            u.totalActiveSelfDepositedAmount += _amount;
+            _updateTitle(_user);
+            updateReferralDepositP(u.referrerAddress, _amount);  
+    }
+
+    function updateReferralDepositP(address _inviter, uint256 _amount) private {
+        for (uint256 level = 0; level < referralChainLength; level++) {
+            if (_inviter != address(0)) {
+                userDetails[_inviter].totalTeamMemberDeposit += _amount;
+                _updateTitle(_inviter);
+                if (_inviter == commRoot) break;
+                _inviter = userDetails[_inviter].referrerAddress;
+            } else {
+                break;
+            }
+        } 
+    }
+
+    ///////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    function _updateTitle(address _user) private {
+        UserInfo storage u = userDetails[_user];
+        uint256 areaVolume = secondLargest(_user, u.directReferralsCount);
+
+        uint256 newTitle = 0;
+        for (uint256 i = titles.length; i > 0; i--) {
+            Title memory t = titles[i - 1];
+            if (
+                u.totalActiveSelfDepositedAmount >= t.personalStake &&
+                u.directReferralsCount >= t.directReferrals &&
+                areaVolume >= t.smallAreaVolume
+            ) {
+                newTitle = i;
+                break;
+            }
+        }
+
+        if (newTitle > 0 && newTitle != userCurrentTitle[_user]) {
+            // ✅ Remove from old title (if exists)
+            uint256 oldTitle = userCurrentTitle[_user];
+            if (oldTitle > 0) {
+                _removeUserFromTitle(_user, oldTitle);
+            }
+
+            // ✅ Add to new title
+            titleMembers[newTitle].push(_user);
+            userCurrentTitle[_user] = newTitle;
+
+            // ✅ Reward info update
+            Title memory t = titles[newTitle - 1];
+            uint256 totalReward = (areaVolume * t.rewardRate) / 100;
+            uint256 perDayReward = totalReward / 30;
+
+            userRewards[_user][newTitle].totalReward += totalReward;
+            userRewards[_user][newTitle].perDayReward = perDayReward;
+            userRewards[_user][newTitle].lastUpdated = block.timestamp;
+            userRewards[_user][newTitle].isTitle = true;
+
+            u.titleLevel = newTitle;
+        }
+    }
+
+    function secondLargest(address users, uint256 direct) public view returns (uint256) {
+        uint256 max1 = 0;
+        uint256 max2 = 0;
+
+        for (uint256 level = 0; level < direct; level++) {
+            address _address = referralNodeAddress[users][0][level];
+            UserInfo storage currentUser = userDetails[_address];
+            uint256 _amount = currentUser.totalTeamMemberDeposit;
+
+            if (_amount > max1) {
+                max2 = max1;
+                max1 = _amount;
+            } else if (_amount > max2) {
+                max2 = _amount;
+            }
+        }
+        return max2;
+    }
+
+    function _removeUserFromTitle(address _user, uint256 titleLevel) private {
+        address[] storage arr = titleMembers[titleLevel];
+        for (uint256 i = 0; i < arr.length; i++) {
+            if (arr[i] == _user) {
+                arr[i] = arr[arr.length - 1]; // move last element
+                arr.pop(); // remove last
+                break;
+            }
+        }
+    }
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////////////
+    function getTotalTitleReward(address _user) public view returns (uint256 totalReward) {
+        for (uint256 i = 1; i <= titles.length; i++) {
+            totalReward += getTitalReward[_user][i];
+        }
+
+        // Agar current title open hai to uska running reward bhi add karo
+        uint256 currentTitle = userDetails[_user].titleLevel;
+        if (currentTitle > 0 && titalRewardStartTime[_user][currentTitle] != 0) {
+            Title memory t = titles[currentTitle - 1];
+            // totalReward += processReward(
+            //     topAndOthersSum(_user,userDetails[_user].directReferralsCount),
+            //     titalRewardStartTime[_user][currentTitle],
+            //     t.rewardRate
+            // );
+        }
+    }
+
+     function getclaimTitleRewardOnTime(address _user) public view returns (uint256 totalReward) {
+        UserInfo storage currentUser = userDetails[_user];
+        uint256 selfDeposit = currentUser.totalSelfDepositedAmount;
+        uint256 areaVolume = secondLargest(_user, currentUser.directReferralsCount);
+
+        for (uint256 i = 0; i < titles.length; i++) {
+            Title memory t = titles[i];
+
+            if (
+                selfDeposit >= t.personalStake &&
+                referralCount[_user][0] >= t.directReferrals &&
+                areaVolume >= t.smallAreaVolume
+            ) {
+                totalReward += t.oneTimeReward;
+            }
+        }
+
+        // agar chahte ho direct token transfer karein:
+        // token.transfer(_user, totalReward);
+    }
+
+    function claimTitleRewardOnTime(address _user) internal returns (uint256 totalReward) {
+        UserInfo storage currentUser = userDetails[_user];
+        uint256 selfDeposit = currentUser.totalSelfDepositedAmount;
+        uint256 areaVolume = secondLargest(_user, currentUser.directReferralsCount);
+
+        for (uint256 i = 0; i < titles.length; i++) {
+            Title memory t = titles[i];
+
+            if (
+                selfDeposit >= t.personalStake &&
+                referralCount[_user][0] >= t.directReferrals &&
+                areaVolume >= t.smallAreaVolume &&
+                !titalReward[_user][i]   // not claimed yet
+            ) {
+                totalReward += t.oneTimeReward;
+                titalReward[_user][i] = true;  // mark claimed
+            }
+        }
+
+        // agar chahte ho direct token transfer karein:
+        // token.transfer(_user, totalReward);
+    }
+
+
+    function claimTitleReward() external {
+        address _user = msg.sender;
+
+        // 1. Total reward (all titles + current running one)
+        uint256 totalReward = getTotalTitleReward(_user);
+        uint256 totalRewardOnetime = claimTitleRewardOnTime(_user);
+
+        totalReward += totalRewardOnetime;
+
+        // 2. Already claimed
+        uint256 alreadyClaimed = claimedTitleReward[_user];
+        
+        require(totalReward > alreadyClaimed, "No reward to claim");
+
+        // 3. Claimable amount = total - already claimed
+        uint256 claimable = totalReward - alreadyClaimed;
+
+        // 4. Update storage
+        claimedTitleReward[_user] += claimable;
+
+        /// 5. Transfer tokens (assuming rewardToken is ERC20)
+        // rewardToken.transfer(_user, claimable);
+
+        emit TitleRewardClaimed(_user, claimable, block.timestamp);
+    }
+
+}

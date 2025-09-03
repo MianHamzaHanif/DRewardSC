@@ -1,0 +1,132 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "balanceForGons",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "gonsForBalance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"DemandStaking/DemandStaking1.sol": "IsOHM"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"DemandStaking/AccessControl.sol": {
+			"keccak256": "0x77d4fce4ad898aa748730b41b935e9392de0afccf31be2e11e355558aa08c310",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://9cb5a992f56cea7597fa38a51b7f3df79cb2210c4b12ede425f65eb7fb7d88b4",
+				"dweb:/ipfs/QmRWd3bCkRZYsVXa2D66x16RHTZVBAa25d3NYzR8xJS9L8"
+			]
+		},
+		"DemandStaking/Address.sol": {
+			"keccak256": "0x17de04c9a869de25c86566a4d0ae5569374884a54ac619506073b14197d2f6ed",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c5910c7dce55c17825ea964237054a544f164e854732bfdfaf593b612a89f57b",
+				"dweb:/ipfs/QmUQ2gzqoAvYcJ5LqdUEsbMY8aA7tWxFKZjVt8tFgttEVu"
+			]
+		},
+		"DemandStaking/Context.sol": {
+			"keccak256": "0xa475c1685349498b21fd15bf23d66cc09480745186a5854b010784b620ffe4f3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7aa171a3b0aeabd7b31b94cf63eb14df9fd3d2e3a12d5ba3d9a634a789871196",
+				"dweb:/ipfs/QmNwZDsCn4Af9Uyw3syohXAAoe9pAwCuvCm6FZXG3Hv5ka"
+			]
+		},
+		"DemandStaking/DemandStaking1.sol": {
+			"keccak256": "0x5ec2c4326b94154e825779dda3096dd22b30fedb59b262b48db8139477372d9d",
+			"license": "AGPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://6f7c60a68b54bf5416d5e2722c49a2223b2f1d2721f03beb8aa3736b78738bc4",
+				"dweb:/ipfs/QmNmvULWtwQVk2nXufX2vgg6FPe6xRZf4pNvbw7ZH5fRmK"
+			]
+		},
+		"DemandStaking/EnumerableSet.sol": {
+			"keccak256": "0x9c658343feacf2dc0582ab683988a9d01932de9bd331d4ac4868a611acd797d4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://35c6c2b911b5d382a291940b45753a959ef241bc8612062a21f07012284223f2",
+				"dweb:/ipfs/QmUGKZGzjZ39LBwjgBd3c7DBBBnAGvLrrNAeQge1FHQXM6"
+			]
+		},
+		"DemandStaking/ITurbine.sol": {
+			"keccak256": "0x9139e445a1d2edb7e01aac861e8de3e46fabacf6b7b15a7de3b20a32d1b87d39",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0847434d97d128989de678238301b8c6a8409f1fcb308b35280bcf66348e89bb",
+				"dweb:/ipfs/Qmb6yLZoktE3979NE1PFxFY9wr3xCgduBJFB6Qrbsvp93p"
+			]
+		},
+		"DemandStaking/console.sol": {
+			"keccak256": "0x03e497d30625a92e9c35eb6bc9d7d71c5807bb967b7ca4f1e75bf337db463686",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://70e7b3b41ef63058ee6b9e456a2e69559bf645d8df0a5898c9991c404665d1f7",
+				"dweb:/ipfs/QmeAiXxY5YAk8LPz9vvg56Kh72xbAwiLLhf6JT1fz77s8V"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,53 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Staking/Staking.sol": "Address"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Staking/Staking.sol": {
+			"keccak256": "0x7f9bff5973bab8497166e3679d01fa9aa6015e7c81208badae27f37cdf02154a",
+			"license": "AGPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://672bcca696d831686b76a6d1fc96a72f51f34ad34cd472e08e4bb9cc1de325b4",
+				"dweb:/ipfs/QmXHEBXZmVeSgR2jeP1nLKcW27ayhVFywxE9Uc11G7DExt"
+			]
+		},
+		"Staking/console.sol": {
+			"keccak256": "0x03e497d30625a92e9c35eb6bc9d7d71c5807bb967b7ca4f1e75bf337db463686",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://70e7b3b41ef63058ee6b9e456a2e69559bf645d8df0a5898c9991c404665d1f7",
+				"dweb:/ipfs/QmeAiXxY5YAk8LPz9vvg56Kh72xbAwiLLhf6JT1fz77s8V"
+			]
+		}
+	},
+	"version": 1
+}

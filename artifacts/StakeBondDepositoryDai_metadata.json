@@ -1,0 +1,1620 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"stateMutability": "nonpayable",
+				"type": "constructor"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "deposit",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "payout",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "expires",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "priceInUSD",
+						"type": "uint256"
+					}
+				],
+				"name": "BondCreated",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "token",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "value",
+						"type": "uint256"
+					}
+				],
+				"name": "BondDeposit",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "interest",
+						"type": "uint256"
+					}
+				],
+				"name": "BondInterestTurbined",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "priceInUSD",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "internalPrice",
+						"type": "uint256"
+					},
+					{
+						"indexed": true,
+						"internalType": "uint256",
+						"name": "debtRatio",
+						"type": "uint256"
+					}
+				],
+				"name": "BondPriceChanged",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "recipient",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "payout",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "remaining",
+						"type": "uint256"
+					}
+				],
+				"name": "BondRedeemed",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "initialBCV",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "newBCV",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "adjustment",
+						"type": "uint256"
+					},
+					{
+						"indexed": false,
+						"internalType": "bool",
+						"name": "addition",
+						"type": "bool"
+					}
+				],
+				"name": "ControlVariableAdjustment",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipPulled",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipPushed",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "DAO",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "OHM",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "adjustment",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "add",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "rate",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "target",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "buffer",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "lastBlock",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "bondCalculator",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "bondInfo",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "payout",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "vesting",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "settleBlock",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "lastBlock",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "pricePaid",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "gons",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"name": "bondInfoData",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "payout",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "vesting",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "settleBlock",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "lastBlock",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "pricePaid",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "gons",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "bondPrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "price_",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "bondPriceInUSD",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "price_",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "community",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "currentDebt",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "debtDecay",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "decay_",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "debtRatio",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "debtRatio_",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "demandStaking",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_amount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_maxPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "_depositor",
+						"type": "address"
+					}
+				],
+				"name": "deposit",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_addr",
+						"type": "address"
+					}
+				],
+				"name": "getBondInfoData",
+				"outputs": [
+					{
+						"components": [
+							{
+								"internalType": "address",
+								"name": "owner",
+								"type": "address"
+							},
+							{
+								"internalType": "uint256",
+								"name": "id",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "payout",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "vesting",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "settleBlock",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "lastBlock",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "pricePaid",
+								"type": "uint256"
+							},
+							{
+								"internalType": "uint256",
+								"name": "gons",
+								"type": "uint256"
+							}
+						],
+						"internalType": "struct StakeBondDepositoryDai.Bond[]",
+						"name": "",
+						"type": "tuple[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_addr",
+						"type": "address"
+					}
+				],
+				"name": "getBondInfoDataLength",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "_length",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_addr",
+						"type": "address"
+					}
+				],
+				"name": "getDepositorBalance",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_depositor",
+						"type": "address"
+					}
+				],
+				"name": "getMembers",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_price",
+						"type": "uint256"
+					}
+				],
+				"name": "getNewBCV",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "_newbcv",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_bcv",
+						"type": "uint256"
+					}
+				],
+				"name": "getNewPrice",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "_newPrice",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_address",
+						"type": "address"
+					}
+				],
+				"name": "getStakedAmount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "_stakedAmount",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "gonsOfDepositor",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_controlVariable",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_vestingTerm",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_minimumPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_maxPayout",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_fee",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_maxDebt",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_initialDebt",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_needStakeAmount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_warmupPeriod",
+						"type": "uint256"
+					}
+				],
+				"name": "initializeBondTerms",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "inviteBond",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "owner",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "payout",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "vesting",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "settleBlock",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "lastBlock",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "pricePaid",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "gons",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "inviteRatio",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "isLiquidityBond",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "lastDecay",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "maxPayout",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "needStakeAmount",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_value",
+						"type": "uint256"
+					}
+				],
+				"name": "payoutFor",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_depositor",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "_invite",
+						"type": "bool"
+					}
+				],
+				"name": "pendingPayoutFor",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "pendingPayout_",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_depositor",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_id",
+						"type": "uint256"
+					}
+				],
+				"name": "percentVestedFor",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "percentVested_",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "policy",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "principle",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "pullManagement",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner_",
+						"type": "address"
+					}
+				],
+				"name": "pushManagement",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					}
+				],
+				"name": "recoverLostToken",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "_stake",
+						"type": "bool"
+					}
+				],
+				"name": "redeemPrincipal",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "renounceManagement",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "sOHM",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "bool",
+						"name": "_addition",
+						"type": "bool"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_increment",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_target",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_buffer",
+						"type": "uint256"
+					}
+				],
+				"name": "setAdjustment",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "enum StakeBondDepositoryDai.PARAMETER",
+						"name": "_parameter",
+						"type": "uint8"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_input",
+						"type": "uint256"
+					}
+				],
+				"name": "setBondTerms",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_addr",
+						"type": "address"
+					},
+					{
+						"internalType": "enum StakeBondDepositoryDai.CONTRACTID",
+						"name": "_contractId",
+						"type": "uint8"
+					}
+				],
+				"name": "setContract",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "setNeedStakeAmount",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_staking",
+						"type": "address"
+					},
+					{
+						"internalType": "bool",
+						"name": "_helper",
+						"type": "bool"
+					}
+				],
+				"name": "setStaking",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_id",
+						"type": "uint256"
+					},
+					{
+						"internalType": "bool",
+						"name": "_stake",
+						"type": "bool"
+					}
+				],
+				"name": "stakePrincipal",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "staking",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "stakingHelper",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "standardizedDebtRatio",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "terms",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "controlVariable",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "vestingTerm",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "minimumPrice",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "maxPayout",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "fee",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "maxDebt",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "warmupPeriod",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalDebt",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "totalDeposited",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "treasury",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "turbine",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_recipient",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_id",
+						"type": "uint256"
+					}
+				],
+				"name": "turbineInterest",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "useHelper",
+				"outputs": [
+					{
+						"internalType": "bool",
+						"name": "",
+						"type": "bool"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"bondPrice()": {
+					"returns": {
+						"price_": "uint"
+					}
+				},
+				"bondPriceInUSD()": {
+					"returns": {
+						"price_": "uint"
+					}
+				},
+				"currentDebt()": {
+					"returns": {
+						"_0": "uint"
+					}
+				},
+				"debtDecay()": {
+					"returns": {
+						"decay_": "uint"
+					}
+				},
+				"debtRatio()": {
+					"returns": {
+						"debtRatio_": "uint"
+					}
+				},
+				"deposit(uint256,uint256,address)": {
+					"params": {
+						"_amount": "uint",
+						"_depositor": "address",
+						"_maxPrice": "uint"
+					},
+					"returns": {
+						"_0": "uint"
+					}
+				},
+				"getNewBCV(uint256)": {
+					"params": {
+						"_price": "uint"
+					},
+					"returns": {
+						"_newbcv": "uint"
+					}
+				},
+				"getNewPrice(uint256)": {
+					"params": {
+						"_bcv": "uint"
+					},
+					"returns": {
+						"_newPrice": "uint"
+					}
+				},
+				"getStakedAmount(address)": {
+					"params": {
+						"_address": "address"
+					},
+					"returns": {
+						"_stakedAmount": "uint"
+					}
+				},
+				"initializeBondTerms(uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256)": {
+					"params": {
+						"_controlVariable": "uint",
+						"_fee": "uint",
+						"_initialDebt": "uint",
+						"_maxDebt": "uint",
+						"_maxPayout": "uint",
+						"_minimumPrice": "uint",
+						"_vestingTerm": "uint"
+					}
+				},
+				"maxPayout()": {
+					"returns": {
+						"_0": "uint"
+					}
+				},
+				"payoutFor(uint256)": {
+					"params": {
+						"_value": "uint"
+					},
+					"returns": {
+						"_0": "uint"
+					}
+				},
+				"pendingPayoutFor(address,uint256,bool)": {
+					"params": {
+						"_depositor": "address",
+						"_id": "uint bond id"
+					},
+					"returns": {
+						"pendingPayout_": "uint"
+					}
+				},
+				"percentVestedFor(address,uint256)": {
+					"params": {
+						"_depositor": "address",
+						"_id": "uint bond id"
+					},
+					"returns": {
+						"percentVested_": "uint"
+					}
+				},
+				"recoverLostToken(address)": {
+					"returns": {
+						"_0": "bool"
+					}
+				},
+				"setAdjustment(bool,uint256,uint256,uint256)": {
+					"params": {
+						"_addition": "bool",
+						"_buffer": "uint",
+						"_increment": "uint",
+						"_target": "uint"
+					}
+				},
+				"setBondTerms(uint8,uint256)": {
+					"params": {
+						"_input": "uint",
+						"_parameter": "PARAMETER"
+					}
+				},
+				"setContract(address,uint8)": {
+					"params": {
+						"_addr": "address",
+						"_contractId": "uint"
+					}
+				},
+				"setStaking(address,bool)": {
+					"params": {
+						"_helper": "bool",
+						"_staking": "address"
+					}
+				},
+				"standardizedDebtRatio()": {
+					"returns": {
+						"_0": "uint"
+					}
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {
+				"bondPrice()": {
+					"notice": "calculate current bond premium"
+				},
+				"bondPriceInUSD()": {
+					"notice": "converts bond price to DAI value"
+				},
+				"currentDebt()": {
+					"notice": "calculate debt factoring in decay"
+				},
+				"debtDecay()": {
+					"notice": "amount to decay total debt by"
+				},
+				"debtRatio()": {
+					"notice": "calculate current ratio of debt to OHM supply"
+				},
+				"deposit(uint256,uint256,address)": {
+					"notice": "deposit bond"
+				},
+				"getNewBCV(uint256)": {
+					"notice": "get new bvc"
+				},
+				"getNewPrice(uint256)": {
+					"notice": "calculate new price for bond"
+				},
+				"getStakedAmount(address)": {
+					"notice": "cllculate amount of address staked sOHM"
+				},
+				"initializeBondTerms(uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256)": {
+					"notice": "initializes bond parameters"
+				},
+				"maxPayout()": {
+					"notice": "determine maximum bond size"
+				},
+				"payoutFor(uint256)": {
+					"notice": "calculate interest due for new bond"
+				},
+				"pendingPayoutFor(address,uint256,bool)": {
+					"notice": "calculate amount of OHM available for claim by depositor"
+				},
+				"percentVestedFor(address,uint256)": {
+					"notice": "calculate how far into vesting a depositor is"
+				},
+				"recoverLostToken(address)": {
+					"notice": "allow anyone to send lost tokens (excluding principle or OHM) to the DAO"
+				},
+				"setAdjustment(bool,uint256,uint256,uint256)": {
+					"notice": "set control variable adjustment"
+				},
+				"setBondTerms(uint8,uint256)": {
+					"notice": "set parameters for new bonds"
+				},
+				"setContract(address,uint8)": {
+					"notice": "set contract for invite or turbine"
+				},
+				"setStaking(address,bool)": {
+					"notice": "set contract for auto stake"
+				},
+				"standardizedDebtRatio()": {
+					"notice": "debt ratio in same terms for reserve or liquidity bonds"
+				}
+			},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"StakeBondDepositoryDai/StakeBond.sol": "StakeBondDepositoryDai"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"StakeBondDepositoryDai/ICommunity.sol": {
+			"keccak256": "0x8243235b7884fd26dbfcaa619479d1dfb3b85f557e7773624747b8db036228b2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7f3acb878def1931377e357ed89f3ee224cffb3b2c00aeea06b4c677b108327c",
+				"dweb:/ipfs/QmYDXKqPxbfjLHVPTbZRE8m4EnQoErqLMsFM3y5LcCxR2A"
+			]
+		},
+		"StakeBondDepositoryDai/ITurbine.sol": {
+			"keccak256": "0x9139e445a1d2edb7e01aac861e8de3e46fabacf6b7b15a7de3b20a32d1b87d39",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0847434d97d128989de678238301b8c6a8409f1fcb308b35280bcf66348e89bb",
+				"dweb:/ipfs/Qmb6yLZoktE3979NE1PFxFY9wr3xCgduBJFB6Qrbsvp93p"
+			]
+		},
+		"StakeBondDepositoryDai/StakeBond.sol": {
+			"keccak256": "0xe73e8954f0475786f56953e1f8b9db761e68a002a8211bb1c9c4e4c1aad55224",
+			"license": "AGPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://d6b09bbd192ec6d2a03a1601e99f09fbb007c3295fa7f7036afc41cda3917f55",
+				"dweb:/ipfs/QmVvCA1YMtiEVVWS1LnsD994pRd2NmbMjxMqhnMJdDj4cW"
+			]
+		},
+		"StakeBondDepositoryDai/console.sol": {
+			"keccak256": "0x03e497d30625a92e9c35eb6bc9d7d71c5807bb967b7ca4f1e75bf337db463686",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://70e7b3b41ef63058ee6b9e456a2e69559bf645d8df0a5898c9991c404665d1f7",
+				"dweb:/ipfs/QmeAiXxY5YAk8LPz9vvg56Kh72xbAwiLLhf6JT1fz77s8V"
+			]
+		}
+	},
+	"version": 1
+}

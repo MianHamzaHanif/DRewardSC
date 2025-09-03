@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.7.6+commit.7338295f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"details": "Collection of functions related to the address type",
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Community/ContextUpgradeable_flattened.sol": "AddressUpgradeable"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Community/ContextUpgradeable_flattened.sol": {
+			"keccak256": "0xe46c946ea58ad4610d2e922f0cad6ece49ce686d08a8fa4425c18d556d2385aa",
+			"urls": [
+				"bzz-raw://4501797e7a603c571f64d132cb365e9208939c714c326520e384646c53c418ce",
+				"dweb:/ipfs/QmSo9n5qu9SGCq8K4YnLBV67XnhuYf9djTMtq3X8to1gUN"
+			]
+		}
+	},
+	"version": 1
+}

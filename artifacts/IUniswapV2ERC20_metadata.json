@@ -1,0 +1,67 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [],
+				"name": "totalSupply",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"BondingCalculator/StandardBondingCalculator.sol": "IUniswapV2ERC20"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"BondingCalculator/StandardBondingCalculator.sol": {
+			"keccak256": "0x356c7d443794a181033d51122ee0713adfc13a2172dc4eebb2d9761bc0fe7389",
+			"license": "AGPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://cc15470148d04284b55cf6efa1666a1eab71d3887ae673fb0b6a235627eb4c7a",
+				"dweb:/ipfs/QmT1z8rH14qDFj2yGRLFwHwWBd2nQvdi6SEB7sThyDkeq6"
+			]
+		},
+		"BondingCalculator/console.sol": {
+			"keccak256": "0x03e497d30625a92e9c35eb6bc9d7d71c5807bb967b7ca4f1e75bf337db463686",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://70e7b3b41ef63058ee6b9e456a2e69559bf645d8df0a5898c9991c404665d1f7",
+				"dweb:/ipfs/QmeAiXxY5YAk8LPz9vvg56Kh72xbAwiLLhf6JT1fz77s8V"
+			]
+		}
+	},
+	"version": 1
+}

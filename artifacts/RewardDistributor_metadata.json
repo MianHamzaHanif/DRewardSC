@@ -1,0 +1,392 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "previousOwner",
+						"type": "address"
+					},
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "OwnershipTransferred",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "RewardClaimed",
+				"type": "event"
+			},
+			{
+				"anonymous": false,
+				"inputs": [
+					{
+						"indexed": true,
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					},
+					{
+						"indexed": false,
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "RewardIncreased",
+				"type": "event"
+			},
+			{
+				"inputs": [],
+				"name": "accountant",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "claim",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "account",
+						"type": "address"
+					}
+				],
+				"name": "claimable",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "claimed",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address[]",
+						"name": "accounts",
+						"type": "address[]"
+					},
+					{
+						"internalType": "uint256[]",
+						"name": "amounts",
+						"type": "uint256[]"
+					}
+				],
+				"name": "increaseRewards",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_accountant",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "_turbine",
+						"type": "address"
+					}
+				],
+				"name": "initialize",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "owner",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "renounceOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"name": "rewardOf",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "total",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "claimed",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_accountant",
+						"type": "address"
+					}
+				],
+				"name": "setAccount",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_turbine",
+						"type": "address"
+					}
+				],
+				"name": "setTurbine",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "token",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "total",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "newOwner",
+						"type": "address"
+					}
+				],
+				"name": "transferOwnership",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "turbine",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {
+				"owner()": {
+					"details": "Returns the address of the current owner."
+				},
+				"renounceOwnership()": {
+					"details": "Leaves the contract without owner. It will not be possible to call `onlyOwner` functions anymore. Can only be called by the current owner. NOTE: Renouncing ownership will leave the contract without an owner, thereby removing any functionality that is only available to the owner."
+				},
+				"transferOwnership(address)": {
+					"details": "Transfers ownership of the contract to a new account (`newOwner`). Can only be called by the current owner."
+				}
+			},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"RewardDistributor/RewardDistributor.sol": "RewardDistributor"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"RewardDistributor/AddressUpgradeable.sol": {
+			"keccak256": "0x83db36e2fe286ca4c67c9fa23b6f422fe028f4a3a749950a402b2291572ad7f4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7de4ca26dd07eace7676c8a2a27c4cd020a8439818e03540cd007ce6eea9a81c",
+				"dweb:/ipfs/QmRJoFdPCDdX8EMop795qcgqXmTqs8xdJnSJgHKdS2ssiw"
+			]
+		},
+		"RewardDistributor/ContextUpgradeable.sol": {
+			"keccak256": "0xd9062005607b8b4cdcae04f68d3309f3161a160c3d90323a97d8738c4688bba8",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://cec73e5de6216fd908db421d6f2d5e7629b75c9c60890896be8c8450393ef3b0",
+				"dweb:/ipfs/QmX62jw4yVkzN1VsFiWEXXdHGjgHNJ1AK3NeikHhNREp1e"
+			]
+		},
+		"RewardDistributor/IERC20Upgradeable.sol": {
+			"keccak256": "0x2ae1967cbc67ee132db2b6bec7885e8e1b407923692f5f17b9e0f1a6d613444b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1a40132fe77e5cddf87ff4502ae69f757de9e5d0e7f944f4cab5695a2e7429ea",
+				"dweb:/ipfs/QmTwj6mB4LLHQLo6Ya5153AAamnBzQURvH6sJA4972NNuu"
+			]
+		},
+		"RewardDistributor/ITurbine.sol": {
+			"keccak256": "0x9139e445a1d2edb7e01aac861e8de3e46fabacf6b7b15a7de3b20a32d1b87d39",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0847434d97d128989de678238301b8c6a8409f1fcb308b35280bcf66348e89bb",
+				"dweb:/ipfs/Qmb6yLZoktE3979NE1PFxFY9wr3xCgduBJFB6Qrbsvp93p"
+			]
+		},
+		"RewardDistributor/Initializable.sol": {
+			"keccak256": "0x5fa1c550e4e79b4e1d579eda2d428304cad728ecc1e544ad0201c9ec986e9890",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://25b3fb9de45ff25466aa0a5397126e2c9d38e587c14b93f0ac7a359ffc8b1132",
+				"dweb:/ipfs/QmXeX6ZwZ9xF1HZ6JamtbTHeeo7sXePcHTUvGFQ5GS7kct"
+			]
+		},
+		"RewardDistributor/OwnableUpgradeable.sol": {
+			"keccak256": "0x07656fdb207fd2cfabfa5c1d39a0019690a775bc891df53fbce464188204eaad",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://a438fb52ab2c3e0dc418c47510e07cfccb8b68c1df9aa8af6cb0217478088f0d",
+				"dweb:/ipfs/QmNiogUXiwQV8cdZ9KphDCCNbuerZJ1Dr371Q21gzHB2a7"
+			]
+		},
+		"RewardDistributor/RewardDistributor.sol": {
+			"keccak256": "0xe23b8929ea25043fa39f9920ed7f4fdba1d05c6bfde7bfad6928f959905fe8e9",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://8285fe005a61616a8bcce628c2e26283ef12de51bb4405b4990376a79757cc12",
+				"dweb:/ipfs/QmdPDnqPZbXvKw2jycum5mFNtQ43K5BBZJyd4KHmjfkUV3"
+			]
+		},
+		"RewardDistributor/SafeERC20Upgradeable.sol": {
+			"keccak256": "0x7c42c28e2aa6e98e32dbcc85033a06468f54cc851a433aceded98cc9b1ba63d3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d3ca0bcc8b046d8c7ac459d6d440e0814693b78286e3ad67046487c224905944",
+				"dweb:/ipfs/QmPiZNspoWa5EikbbWMdYzxBZfZwPprhAEMZzs48tbnr24"
+			]
+		},
+		"RewardDistributor/SafeMathUpgradeable.sol": {
+			"keccak256": "0xfdab6e4c4a5f73f42250ff23d716da9db4997a6d8cb128da1a61d849c652a1a4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b5c8950737d297425f1e13452633254cc733f244ff65fbb4d63f52a0c90139cf",
+				"dweb:/ipfs/QmezwGMN6SL3szbFMmNT581hVh73v9jM24HBHQGFKhr2xk"
+			]
+		}
+	},
+	"version": 1
+}

@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.7.6+commit.7338295f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Community/AddressLib.sol": "AddressLib"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Community/AddressLib.sol": {
+			"keccak256": "0x43b6028dc9044646098a1f6ad6f7b01ca7675a4715940aa4b5f7a04c3bc1e1a5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b88f65ba4f9d25f05c8fc89d67163caf975814af9f6ec1f4ca55577f9474f0fb",
+				"dweb:/ipfs/QmcvVekGDdi1QDQbRnrD5GNxWM56Y5gYmpHfQE4mFGj1TS"
+			]
+		}
+	},
+	"version": 1
+}

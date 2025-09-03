@@ -1,0 +1,59 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "distribute",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"fixPlan/plan.sol": "IRebateContract"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"fixPlan/plan.sol": {
+			"keccak256": "0x768fe2a73118f217e44d436647964efffb123626a5f17ea15255773dee294123",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://605f5948dd88ea2dff9b89641ab0f072cac89cb6193279de6a4602f556ce7d42",
+				"dweb:/ipfs/QmaCWPsYsm5yYQAibTeEw33VrvEqvwEb8kRpKtdwf8Zws8"
+			]
+		}
+	},
+	"version": 1
+}

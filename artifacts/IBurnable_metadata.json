@@ -1,0 +1,123 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amount",
+						"type": "uint256"
+					}
+				],
+				"name": "burn",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"FeeReceiverV2/FeeReceiverV2.sol": "IBurnable"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"FeeReceiverV2/AddressLib.sol": {
+			"keccak256": "0x43b6028dc9044646098a1f6ad6f7b01ca7675a4715940aa4b5f7a04c3bc1e1a5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b88f65ba4f9d25f05c8fc89d67163caf975814af9f6ec1f4ca55577f9474f0fb",
+				"dweb:/ipfs/QmcvVekGDdi1QDQbRnrD5GNxWM56Y5gYmpHfQE4mFGj1TS"
+			]
+		},
+		"FeeReceiverV2/AddressUpgradeable.sol": {
+			"keccak256": "0x83db36e2fe286ca4c67c9fa23b6f422fe028f4a3a749950a402b2291572ad7f4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7de4ca26dd07eace7676c8a2a27c4cd020a8439818e03540cd007ce6eea9a81c",
+				"dweb:/ipfs/QmRJoFdPCDdX8EMop795qcgqXmTqs8xdJnSJgHKdS2ssiw"
+			]
+		},
+		"FeeReceiverV2/ContextUpgradeable.sol": {
+			"keccak256": "0x72921ea1a7291d5fa1829fbb8568587e163cf812bd39be61fa30ebc2d981f4db",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://906212d71666cb9f760b1c597f25c5cfeb75dc1028789734ac5594fc2a472b8d",
+				"dweb:/ipfs/QmUimFyyJgxHFxrLR9Cq3J41QsvyAA1J9Qut4s4xvsauke"
+			]
+		},
+		"FeeReceiverV2/FeeReceiverV2.sol": {
+			"keccak256": "0xffaa5bd49e18664cd9bab5fb31dc4bf21a811e4a44b964d1ac509213befb267f",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7850241a7c1c18ccb3fc72619eb7082d4ec13e444aad29fd7ae4cc4ea5733895",
+				"dweb:/ipfs/QmWuqV12PYabgn7dUtMhVS2SH7tGsDgDwkEyb6Etb7dept"
+			]
+		},
+		"FeeReceiverV2/IERC20Upgradeable.sol": {
+			"keccak256": "0x2ae1967cbc67ee132db2b6bec7885e8e1b407923692f5f17b9e0f1a6d613444b",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1a40132fe77e5cddf87ff4502ae69f757de9e5d0e7f944f4cab5695a2e7429ea",
+				"dweb:/ipfs/QmTwj6mB4LLHQLo6Ya5153AAamnBzQURvH6sJA4972NNuu"
+			]
+		},
+		"FeeReceiverV2/Initializable.sol": {
+			"keccak256": "0x3aac3b1571742297b3428378681597eea484abe1b82ccbb1e6294fdc665044db",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://e82cf14afd6696b59c84ee6ebb0a4987dfd6e74449900deb35cd02ccedc1150a",
+				"dweb:/ipfs/QmYw8CSGjNSWBJkrFsebFDyuKZCrJwYrsRyV9tFKsyU8ZQ"
+			]
+		},
+		"FeeReceiverV2/OwnableUpgradeable.sol": {
+			"keccak256": "0xbfb093aa97daeba2ed6cae581526835e9b38d03124404f04df7b14cecd3731f1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0ca8cddfcd04d6ac8e5a5d57dfa1830a4884b7bdb5ad57fb8e6f9d6782ef5446",
+				"dweb:/ipfs/QmWLG5AsfM4i1EvjoKvVZWTmrKqdE919HP2EpqPP97hiwP"
+			]
+		},
+		"FeeReceiverV2/SafeERC20Upgradeable.sol": {
+			"keccak256": "0x7c42c28e2aa6e98e32dbcc85033a06468f54cc851a433aceded98cc9b1ba63d3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d3ca0bcc8b046d8c7ac459d6d440e0814693b78286e3ad67046487c224905944",
+				"dweb:/ipfs/QmPiZNspoWa5EikbbWMdYzxBZfZwPprhAEMZzs48tbnr24"
+			]
+		},
+		"FeeReceiverV2/SafeMathUpgradeable.sol": {
+			"keccak256": "0x716b66c698deb076a12fea4de5451c11abb2de38f88f40680e6bc8bfdbff5d88",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c681efa68f3c3ecd4150a963dcdf5b28960ae1f1c2c50a20634daf2eb28206dd",
+				"dweb:/ipfs/QmPQfdnDnib3chjR9L6rzU37jXs2VrN5mmw577rfz33usF"
+			]
+		}
+	},
+	"version": 1
+}

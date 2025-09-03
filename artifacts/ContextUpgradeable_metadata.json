@@ -1,0 +1,61 @@
+{
+	"compiler": {
+		"version": "0.7.6+commit.7338295f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Community/ContextUpgradeable.sol": "ContextUpgradeable"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Community/AddressUpgradeable.sol": {
+			"keccak256": "0x875e44b4993861a3e4132610dbbe670d2fd461dfb793aa8b7a0ecba9c5e3dcbd",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2f47edb4bf8ae2ca9f8f9694df2f7cbd726825c832fc9e900aafa08438c29cc6",
+				"dweb:/ipfs/QmSGnPfAhihHZ1tgnEpvYgWoEPvWbfCG31TGGMXDRL3wnk"
+			]
+		},
+		"Community/ContextUpgradeable.sol": {
+			"keccak256": "0xd9062005607b8b4cdcae04f68d3309f3161a160c3d90323a97d8738c4688bba8",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://cec73e5de6216fd908db421d6f2d5e7629b75c9c60890896be8c8450393ef3b0",
+				"dweb:/ipfs/QmX62jw4yVkzN1VsFiWEXXdHGjgHNJ1AK3NeikHhNREp1e"
+			]
+		},
+		"Community/Initializable.sol": {
+			"keccak256": "0x5fa1c550e4e79b4e1d579eda2d428304cad728ecc1e544ad0201c9ec986e9890",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://25b3fb9de45ff25466aa0a5397126e2c9d38e587c14b93f0ac7a359ffc8b1132",
+				"dweb:/ipfs/QmXeX6ZwZ9xF1HZ6JamtbTHeeo7sXePcHTUvGFQ5GS7kct"
+			]
+		}
+	},
+	"version": 1
+}

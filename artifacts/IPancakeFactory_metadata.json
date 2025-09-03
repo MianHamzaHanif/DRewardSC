@@ -1,0 +1,126 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "tokenA",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "tokenB",
+						"type": "address"
+					}
+				],
+				"name": "createPair",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "pair",
+						"type": "address"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "tokenA",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "tokenB",
+						"type": "address"
+					}
+				],
+				"name": "getPair",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "pair",
+						"type": "address"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"WKEYDAO/ERC20.sol": "IPancakeFactory"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": false,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"WKEYDAO/AccessControl.sol": {
+			"keccak256": "0xc345cb3ca51ef97fa7990b199f1fe31d91e01a455057ac7c1f2ce9a22513fb64",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0fa3a68a69f9345442aa5519e38fd044a1604ed8b15df02aae9250b09a7ad671",
+				"dweb:/ipfs/QmcEkE8nY68YMnqr2ciRajL7dzJroeRwLt4SeijHWFhkLP"
+			]
+		},
+		"WKEYDAO/Address.sol": {
+			"keccak256": "0x17de04c9a869de25c86566a4d0ae5569374884a54ac619506073b14197d2f6ed",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c5910c7dce55c17825ea964237054a544f164e854732bfdfaf593b612a89f57b",
+				"dweb:/ipfs/QmUQ2gzqoAvYcJ5LqdUEsbMY8aA7tWxFKZjVt8tFgttEVu"
+			]
+		},
+		"WKEYDAO/Context.sol": {
+			"keccak256": "0xa475c1685349498b21fd15bf23d66cc09480745186a5854b010784b620ffe4f3",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7aa171a3b0aeabd7b31b94cf63eb14df9fd3d2e3a12d5ba3d9a634a789871196",
+				"dweb:/ipfs/QmNwZDsCn4Af9Uyw3syohXAAoe9pAwCuvCm6FZXG3Hv5ka"
+			]
+		},
+		"WKEYDAO/ERC20.sol": {
+			"keccak256": "0x0c5cb1733a956e24831eef123c79028eae674b2ea0dcf587291b8cd77b7f41e1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://c20cfdcfbad9e9d9d440a5477e949901d5b34fbec7ddb26c6bc6eb14092cdf3c",
+				"dweb:/ipfs/QmQV7N1aN2hsLUw6RNkhPqLvwb3pkiWM6w1PB3aV9AiLuc"
+			]
+		},
+		"WKEYDAO/EnumerableSet.sol": {
+			"keccak256": "0x9c658343feacf2dc0582ab683988a9d01932de9bd331d4ac4868a611acd797d4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://35c6c2b911b5d382a291940b45753a959ef241bc8612062a21f07012284223f2",
+				"dweb:/ipfs/QmUGKZGzjZ39LBwjgBd3c7DBBBnAGvLrrNAeQge1FHQXM6"
+			]
+		}
+	},
+	"version": 1
+}

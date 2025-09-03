@@ -1,0 +1,347 @@
+{
+	"compiler": {
+		"version": "0.7.6+commit.7338295f"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "tokenA",
+						"type": "address"
+					},
+					{
+						"internalType": "address",
+						"name": "tokenB",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountADesired",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountBDesired",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountAMin",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountBMin",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "deadline",
+						"type": "uint256"
+					}
+				],
+				"name": "addLiquidity",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountA",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountB",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "liquidity",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [],
+				"name": "factory",
+				"outputs": [
+					{
+						"internalType": "address",
+						"name": "",
+						"type": "address"
+					}
+				],
+				"stateMutability": "pure",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountOut",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address[]",
+						"name": "path",
+						"type": "address[]"
+					}
+				],
+				"name": "getAmountsIn",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "amounts",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountIn",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address[]",
+						"name": "path",
+						"type": "address[]"
+					}
+				],
+				"name": "getAmountsOut",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "amounts",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountIn",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountOutMin",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address[]",
+						"name": "path",
+						"type": "address[]"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "deadline",
+						"type": "uint256"
+					}
+				],
+				"name": "swapExactTokensForTokens",
+				"outputs": [
+					{
+						"internalType": "uint256[]",
+						"name": "amounts",
+						"type": "uint256[]"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "amountIn",
+						"type": "uint256"
+					},
+					{
+						"internalType": "uint256",
+						"name": "amountOutMin",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address[]",
+						"name": "path",
+						"type": "address[]"
+					},
+					{
+						"internalType": "address",
+						"name": "to",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "deadline",
+						"type": "uint256"
+					}
+				],
+				"name": "swapExactTokensForTokensSupportingFeeOnTransferTokens",
+				"outputs": [],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"Turbine/Turbine.sol": "ISwapV2Router"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"Turbine/AccessControlUpgradeable.sol": {
+			"keccak256": "0x4f9ceb1dd49f6a2e13702b8ef8975bf9811bd7e6b7cb0d7e871c6c0901ce990e",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://ca2106e7d84d6e69993980c663390947bc698249addc187ca779185cbe3304d3",
+				"dweb:/ipfs/QmYiZC8HrLdLUCJizKyNNXsRdGxT6Zs9bY7maZV7mVpWGy"
+			]
+		},
+		"Turbine/AddressLib.sol": {
+			"keccak256": "0x43b6028dc9044646098a1f6ad6f7b01ca7675a4715940aa4b5f7a04c3bc1e1a5",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b88f65ba4f9d25f05c8fc89d67163caf975814af9f6ec1f4ca55577f9474f0fb",
+				"dweb:/ipfs/QmcvVekGDdi1QDQbRnrD5GNxWM56Y5gYmpHfQE4mFGj1TS"
+			]
+		},
+		"Turbine/AddressUpgradeable.sol": {
+			"keccak256": "0x875e44b4993861a3e4132610dbbe670d2fd461dfb793aa8b7a0ecba9c5e3dcbd",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://2f47edb4bf8ae2ca9f8f9694df2f7cbd726825c832fc9e900aafa08438c29cc6",
+				"dweb:/ipfs/QmSGnPfAhihHZ1tgnEpvYgWoEPvWbfCG31TGGMXDRL3wnk"
+			]
+		},
+		"Turbine/ContextUpgradeable.sol": {
+			"keccak256": "0x847a63368e738366a982743094e4d4dc9b53deb316584d99d4a3f4365b72504c",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://57d69cfb9604e882a1f9bb9ba8424da70e035104d31a91f706e8551cebb0960e",
+				"dweb:/ipfs/QmfB16CJMzbWUM3i9gceQrzxsmrjMeAunMhXXKb18K4dBF"
+			]
+		},
+		"Turbine/EnumerableSetUpgradeable.sol": {
+			"keccak256": "0x41b9f5b43de869c2082c7d3ed4b9528727a66d6459abafc1be5541686166550d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://bddb0f55afebba9db5365ff7e331afda4fc31be518c3847ae52c6756ad589bd8",
+				"dweb:/ipfs/QmS57FwabUceoSrvtMPdQHnueZm1oeqfpm4SXDjoDaTAaE"
+			]
+		},
+		"Turbine/ICommunity.sol": {
+			"keccak256": "0x8243235b7884fd26dbfcaa619479d1dfb3b85f557e7773624747b8db036228b2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7f3acb878def1931377e357ed89f3ee224cffb3b2c00aeea06b4c677b108327c",
+				"dweb:/ipfs/QmYDXKqPxbfjLHVPTbZRE8m4EnQoErqLMsFM3y5LcCxR2A"
+			]
+		},
+		"Turbine/IERC20Upgradeable.sol": {
+			"keccak256": "0x5d93fe76ede10ff1bbaf9b747c4c7c6c1c762443d1940cc0391d69b97a0c6148",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://d16075751f349acb162026486a8678e735f7c7e654c0fb7986b34267b2c1e41a",
+				"dweb:/ipfs/QmdcBRwQT696EDNxYGKvcciNkRvHkkypTbvAfZBnLft9by"
+			]
+		},
+		"Turbine/Initializable.sol": {
+			"keccak256": "0x5fa1c550e4e79b4e1d579eda2d428304cad728ecc1e544ad0201c9ec986e9890",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://25b3fb9de45ff25466aa0a5397126e2c9d38e587c14b93f0ac7a359ffc8b1132",
+				"dweb:/ipfs/QmXeX6ZwZ9xF1HZ6JamtbTHeeo7sXePcHTUvGFQ5GS7kct"
+			]
+		},
+		"Turbine/OwnableUpgradeable.sol": {
+			"keccak256": "0xbfb093aa97daeba2ed6cae581526835e9b38d03124404f04df7b14cecd3731f1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0ca8cddfcd04d6ac8e5a5d57dfa1830a4884b7bdb5ad57fb8e6f9d6782ef5446",
+				"dweb:/ipfs/QmWLG5AsfM4i1EvjoKvVZWTmrKqdE919HP2EpqPP97hiwP"
+			]
+		},
+		"Turbine/PausableUpgradeable.sol": {
+			"keccak256": "0x194a1ec7a3e54bbe2b7a95745400c989d9eb047bc802a5c0c146e71e10a4e302",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://887ada6dabfdc9a84502aafae8842ead92e22906ca6eeaa872bd2fdbd1d2a8b9",
+				"dweb:/ipfs/Qmaq9vCEQrw4pQmqVJXKTWQNzYRnZ37X4k7vy5RMMH478t"
+			]
+		},
+		"Turbine/SafeERC20Upgradeable.sol": {
+			"keccak256": "0x27ef15311dc76676f88fdd039e3dfe8b27502d78d7150b2c8e830bebda9ac37d",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://1a3a9d121714846de94adeb35b975adb288a411dd3688badb2da4a7fbc233b97",
+				"dweb:/ipfs/Qmc4wmwVD2rQFH6CTTaVm2fbRYwKeH6iVyPECNWWqkCitq"
+			]
+		},
+		"Turbine/SafeMathUpgradeable.sol": {
+			"keccak256": "0xfdab6e4c4a5f73f42250ff23d716da9db4997a6d8cb128da1a61d849c652a1a4",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://b5c8950737d297425f1e13452633254cc733f244ff65fbb4d63f52a0c90139cf",
+				"dweb:/ipfs/QmezwGMN6SL3szbFMmNT581hVh73v9jM24HBHQGFKhr2xk"
+			]
+		},
+		"Turbine/Turbine.sol": {
+			"keccak256": "0x93f048b35d3974709e6480ee4dea99dd6f083c951673cd0bf09dbf61923a83d1",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://10913be13d459bf097f10fa1f9fd46f86387d6d396e6f75ddd21a347d6b5fa13",
+				"dweb:/ipfs/QmTNt9P5mLuMwjQEXbJ7VRQj69knLms9VGGthenBarTuMW"
+			]
+		},
+		"Turbine/console.sol": {
+			"keccak256": "0x03e497d30625a92e9c35eb6bc9d7d71c5807bb967b7ca4f1e75bf337db463686",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://70e7b3b41ef63058ee6b9e456a2e69559bf645d8df0a5898c9991c404665d1f7",
+				"dweb:/ipfs/QmeAiXxY5YAk8LPz9vvg56Kh72xbAwiLLhf6JT1fz77s8V"
+			]
+		}
+	},
+	"version": 1
+}

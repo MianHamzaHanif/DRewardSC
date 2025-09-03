@@ -1,0 +1,45 @@
+{
+	"compiler": {
+		"version": "0.8.30+commit.73712a01"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"fixPlan/fixPlan480.sol": "SafeMath"
+		},
+		"evmVersion": "prague",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"fixPlan/fixPlan480.sol": {
+			"keccak256": "0x37f6e5da1bbd904f4bf4aefcb1b122bd113781c0b78969bd35ffeb729fc33706",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://87fca0ee1ce6f8ff5242715fc239285d882f6e0f7a810edff7b66d7ae16c3cbd",
+				"dweb:/ipfs/QmTJcP7rAs6pPS2j8PGE4ywNvcktQff8dtGEnx8fxYMTfz"
+			]
+		}
+	},
+	"version": 1
+}

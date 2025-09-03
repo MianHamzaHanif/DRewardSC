@@ -1,0 +1,123 @@
+{
+	"compiler": {
+		"version": "0.7.5+commit.eb77ed08"
+	},
+	"language": "Solidity",
+	"output": {
+		"abi": [
+			{
+				"inputs": [
+					{
+						"internalType": "uint256",
+						"name": "_amount",
+						"type": "uint256"
+					},
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_profit",
+						"type": "uint256"
+					}
+				],
+				"name": "deposit",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "nonpayable",
+				"type": "function"
+			},
+			{
+				"inputs": [
+					{
+						"internalType": "address",
+						"name": "_token",
+						"type": "address"
+					},
+					{
+						"internalType": "uint256",
+						"name": "_amount",
+						"type": "uint256"
+					}
+				],
+				"name": "valueOf",
+				"outputs": [
+					{
+						"internalType": "uint256",
+						"name": "value_",
+						"type": "uint256"
+					}
+				],
+				"stateMutability": "view",
+				"type": "function"
+			}
+		],
+		"devdoc": {
+			"kind": "dev",
+			"methods": {},
+			"version": 1
+		},
+		"userdoc": {
+			"kind": "user",
+			"methods": {},
+			"version": 1
+		}
+	},
+	"settings": {
+		"compilationTarget": {
+			"StakeBondDepositoryDai/StakeBond.sol": "ITreasury"
+		},
+		"evmVersion": "istanbul",
+		"libraries": {},
+		"metadata": {
+			"bytecodeHash": "ipfs"
+		},
+		"optimizer": {
+			"enabled": true,
+			"runs": 200
+		},
+		"remappings": []
+	},
+	"sources": {
+		"StakeBondDepositoryDai/ICommunity.sol": {
+			"keccak256": "0x8243235b7884fd26dbfcaa619479d1dfb3b85f557e7773624747b8db036228b2",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://7f3acb878def1931377e357ed89f3ee224cffb3b2c00aeea06b4c677b108327c",
+				"dweb:/ipfs/QmYDXKqPxbfjLHVPTbZRE8m4EnQoErqLMsFM3y5LcCxR2A"
+			]
+		},
+		"StakeBondDepositoryDai/ITurbine.sol": {
+			"keccak256": "0x9139e445a1d2edb7e01aac861e8de3e46fabacf6b7b15a7de3b20a32d1b87d39",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://0847434d97d128989de678238301b8c6a8409f1fcb308b35280bcf66348e89bb",
+				"dweb:/ipfs/Qmb6yLZoktE3979NE1PFxFY9wr3xCgduBJFB6Qrbsvp93p"
+			]
+		},
+		"StakeBondDepositoryDai/StakeBond.sol": {
+			"keccak256": "0xe73e8954f0475786f56953e1f8b9db761e68a002a8211bb1c9c4e4c1aad55224",
+			"license": "AGPL-3.0-or-later",
+			"urls": [
+				"bzz-raw://d6b09bbd192ec6d2a03a1601e99f09fbb007c3295fa7f7036afc41cda3917f55",
+				"dweb:/ipfs/QmVvCA1YMtiEVVWS1LnsD994pRd2NmbMjxMqhnMJdDj4cW"
+			]
+		},
+		"StakeBondDepositoryDai/console.sol": {
+			"keccak256": "0x03e497d30625a92e9c35eb6bc9d7d71c5807bb967b7ca4f1e75bf337db463686",
+			"license": "MIT",
+			"urls": [
+				"bzz-raw://70e7b3b41ef63058ee6b9e456a2e69559bf645d8df0a5898c9991c404665d1f7",
+				"dweb:/ipfs/QmeAiXxY5YAk8LPz9vvg56Kh72xbAwiLLhf6JT1fz77s8V"
+			]
+		}
+	},
+	"version": 1
+}
